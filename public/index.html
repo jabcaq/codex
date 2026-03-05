@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake 2026 Online</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <h1>🐍 Snake Online 2026</h1>
+        <div class="stats">
+          <span id="status">Łączenie...</span>
+          <span id="you">Ty: 0</span>
+          <span id="fps">FPS: --</span>
+        </div>
+      </header>
+
+      <section class="content">
+        <aside class="panel left">
+          <h2>Ranking na żywo</h2>
+          <ol id="leaderboard"></ol>
+          <h3>Sterowanie</h3>
+          <ul>
+            <li>WASD / Strzałki — ruch</li>
+            <li>Spacja — tarcza na 3 sekundy</li>
+            <li>Enter — szybki restart po śmierci</li>
+          </ul>
+        </aside>
+
+        <div class="arena-wrap">
+          <canvas id="arena" width="920" height="620"></canvas>
+          <div id="overlay" class="overlay hidden"></div>
+          <div class="touch-controls">
+            <button data-dir="up">↑</button>
+            <div>
+              <button data-dir="left">←</button>
+              <button data-dir="down">↓</button>
+              <button data-dir="right">→</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel right">
+          <h2>Ustawienia lobby</h2>
+          <label>Nick <input id="name" maxlength="20" value="Neo Snake" /></label>
+          <label>Pokój <input id="room" maxlength="24" value="global" /></label>
+          <button id="reconnect">Połącz ponownie</button>
+          <p>
+            Ulepszenia: <strong>⚡ boost</strong> zwiększa prędkość i daje więcej punktów.
+            <strong>🛡️ tarcza</strong> chroni przez chwilę od kolizji.
+          </p>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>
