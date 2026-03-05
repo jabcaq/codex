@@ -1,0 +1,10 @@
+{
+  "name": "snake-2026-online",
+  "version": "1.0.0",
+  "description": "Futurystyczna gra Snake online z rankingiem i mocami",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

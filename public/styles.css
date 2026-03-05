@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+  --bg: #070a14;
+  --panel: rgba(16, 24, 44, 0.86);
+  --line: rgba(130, 180, 255, 0.35);
+  --text: #f4f7ff;
+  --muted: #a3b0d1;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 10%, #0f214f 0%, #070a14 32%, #05070f 100%);
+  color: var(--text);
+}
+
+.shell {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 16px;
+  margin-bottom: 1rem;
+}
+
+.topbar h1 { margin: 0; font-size: 1.35rem; }
+.stats { display: flex; gap: 1rem; color: var(--muted); font-size: 0.95rem; }
+
+.content {
+  display: grid;
+  grid-template-columns: 300px minmax(600px, 1fr) 280px;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  backdrop-filter: blur(8px);
+}
+
+#leaderboard { padding-left: 1.2rem; margin-top: 0.2rem; }
+#leaderboard li { margin-bottom: 0.25rem; color: #d5ddf7; }
+
+.arena-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(26, 39, 78, 0.7), rgba(5, 8, 17, 0.9));
+}
+
+#arena {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.45);
+  background: rgba(5, 11, 31, 0.52);
+}
+
+.hidden { opacity: 0; pointer-events: none; }
+
+.panel label {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+}
+
+input, button {
+  border-radius: 10px;
+  border: 1px solid rgba(190, 211, 255, 0.35);
+  background: rgba(14, 22, 42, 0.9);
+  color: var(--text);
+  padding: 0.55rem 0.7rem;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: rgba(129, 205, 255, 0.9); }
+
+.touch-controls {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  display: none;
+  gap: 0.2rem;
+}
+
+.touch-controls button { width: 48px; height: 48px; padding: 0; }
+
+@media (max-width: 1200px) {
+  .content { grid-template-columns: 1fr; }
+  .touch-controls { display: grid; }
+}
